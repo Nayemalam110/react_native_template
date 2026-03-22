@@ -1,12 +1,13 @@
-import "../src/global.css";
-import { Stack, useRouter, useSegments, useRootNavigationState } from "expo-router";
-import Toast from "react-native-toast-message";
+import '../src/global.css';
+import '../src/i18n'; // Initialize i18n before any component renders
+import { Stack, useRouter, useSegments, useRootNavigationState } from 'expo-router';
+import Toast from 'react-native-toast-message';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from "react";
-import { useAuthStore } from "../src/features/auth/data/authStore";
-import { DeviceHelper } from "../src/helpers/DeviceHelper";
-import { updateApiAuthToken } from "../src/networks/axios";
-import { Routes } from "../src/helpers/Routes";
+import { useEffect } from 'react';
+import { useAuthStore } from '../src/features/auth/data/authStore';
+import { DeviceHelper } from '../src/helpers/DeviceHelper';
+import { updateApiAuthToken } from '../src/networks/axios';
+import { Routes } from '../src/helpers/Routes';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -31,7 +32,7 @@ export default function RootLayout() {
 
     const inAuthGroup = segments[0] === '(auth)';
 
-    // We use a small timeout to ensure the navigator is fully mounted 
+    // We use a small timeout to ensure the navigator is fully mounted
     // before attempting redirection
     const timer = setTimeout(() => {
       if (!isAuthenticated && !inAuthGroup) {
